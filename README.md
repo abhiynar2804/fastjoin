@@ -110,25 +110,6 @@ npm run dev
 
 ---
 
-## 📅 Development Roadmap
-
-- ✅ Project Setup
-- ✅ Database Design
-- ✅ Authentication
-- ✅ User Registration
-- ✅ Login / Logout
-- ✅ Protected Routes
-- ✅ Role-based Authentication
-- 🔄 Student Dashboard
-- 🔄 Recruiter Dashboard
-- ⏳ Job Management
-- ⏳ Application System
-- ⏳ Resume Upload
-- ⏳ Admin Dashboard
-- ⏳ Deployment
-
----
-
 ## 🎯 Future Improvements
 
 - Resume Parsing
@@ -160,7 +141,11 @@ Contributions, suggestions, and feedback are welcome.
 
 ## 📄 License
 
-This project is licensed under the MIT License.
+All rights reserved.
+
+This project is an independently developed academic/project implementation. The source code may not be copied, modified, distributed, or used commercially without permission from the project owner.
+
+Third-party libraries, frameworks, and services used by this project remain subject to their respective licenses and terms.
 
 ---
 
