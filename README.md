@@ -2,7 +2,7 @@
 
 > **A modern Placement & Internship Management Platform built with Next.js, TypeScript, Prisma, PostgreSQL, and Auth.js.**
 
-FastJoin is a full-stack web application designed to simplify the placement and internship process for students, recruiters, and administrators. The platform aims to provide a seamless experience for job posting, applications, and application tracking.
+FastJoin is a full-stack web application that simplifies the placement and internship process for students, recruiters, and administrators, covering job posting, applications, and application tracking.
 
 > 🚧 **Project Status:** Active Development
 
@@ -11,49 +11,42 @@ FastJoin is a full-stack web application designed to simplify the placement and 
 ## ✨ Features
 
 ### 👨‍🎓 Student
-- Secure Authentication
-- Personalized Dashboard
-- Browse Jobs & Internships
-- Save Jobs
-- Apply for Jobs
-- Track Application Status
-- Resume Upload *(Upcoming)*
+- Email and password authentication
+- Personalized dashboard
+- Profile with education, skills, and portfolio links
+- Browse jobs and internships
+- Save jobs
+- Apply for jobs and track application status
+- Resume upload (PDF, up to 5 MB) to private storage
 
 ### 🏢 Recruiter
-- Secure Authentication
-- Recruiter Dashboard
-- Create Job Posts
-- Edit & Manage Jobs
-- Open / Close Applications
-- View Applicants *(Upcoming)*
+- Recruiter dashboard
+- Create and view job posts
+- Review applicants, their profiles, and resumes
+- Update application status: Applied, Under Review, Shortlisted, Rejected, Selected
 
 ### 👨‍💼 Admin
-- Manage Users
-- Manage Recruiters
-- Manage Jobs
-- Platform Monitoring
+- Platform overview dashboard
+- Search and manage students and recruiters
+- Activate or deactivate accounts *(sign-in enforcement is on the roadmap)*
+- Open, close, and delete job posts *(jobs with applications or saves cannot be deleted yet)*
+
+### 🎨 General
+- Role-based portals
+- Light and dark themes
 
 ---
 
 ## 🛠 Tech Stack
 
-### Frontend
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-
-### Backend
-- Next.js Server Actions / API Routes
-- Auth.js
-- Prisma ORM
-
-### Database
-- PostgreSQL
-- Neon Database
-
-### Deployment
-- Vercel *(Planned)*
+| Layer | Technology |
+| --- | --- |
+| Framework | Next.js 16 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS 4, Lucide icons |
+| Backend | Next.js Route Handlers, Zod |
+| Authentication | Auth.js (NextAuth v5 beta), bcrypt |
+| Database | PostgreSQL (Neon), Prisma 6 |
+| File storage | Vercel Blob |
 
 ---
 
@@ -61,45 +54,52 @@ FastJoin is a full-stack web application designed to simplify the placement and 
 
 ```
 fastjoin/
-│
-├── app/
-├── components/
-├── prisma/
-├── lib/
-├── public/
-├── types/
-└── ...
+├── app/          # Pages and API routes
+├── components/   # UI components by role
+├── lib/          # Auth helpers, Prisma client, validation
+├── prisma/       # Schema and migrations
+├── public/       # Static assets
+├── types/        # Type declarations
+└── auth.ts       # Auth.js configuration
 ```
+
+See [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) for details.
 
 ---
 
 ## 🚀 Getting Started
 
-### Clone the repository
+### Prerequisites
+
+- Node.js 20.9 or later
+- A PostgreSQL database (for example, Neon)
+- A Vercel Blob store with private access
+
+### Installation
 
 ```bash
 git clone https://github.com/abhiynar2804/fastjoin.git
-```
-
-### Navigate to the project
-
-```bash
 cd fastjoin
-```
-
-### Install dependencies
-
-```bash
 npm install
 ```
 
-### Configure Environment Variables
+### Environment variables
 
-Create a `.env` file and add:
+Create a `.env` file in the project root:
 
 ```env
 DATABASE_URL=
 AUTH_SECRET=
+BLOB_READ_WRITE_TOKEN=
+```
+
+You can generate `AUTH_SECRET` with `npx auth secret` or `openssl rand -base64 32`.
+
+### Database setup
+
+```bash
+npx prisma generate
+npx prisma migrate deploy
 ```
 
 ### Run the development server
@@ -108,17 +108,48 @@ AUTH_SECRET=
 npm run dev
 ```
 
+Open [http://localhost:3000](http://localhost:3000).
+
+### Create an admin account
+
+Admin accounts cannot be created from the signup page. Sign up as a normal user, run `npx prisma studio`, change that user's `role` to `ADMIN`, then log out and log in again.
+
+### Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Run the production build |
+| `npm run lint` | Run ESLint |
+
 ---
 
-## 🎯 Future Improvements
+## 🗺 Roadmap
 
-- Resume Parsing
-- Email Notifications
-- Advanced Search & Filters
-- Analytics Dashboard
-- Company Profiles
-- AI-powered Resume Review
-- AI Job Recommendations
+### Next up: security and stability
+- Block deactivated users from signing in
+- Remove sensitive fields from API responses
+- Require admin approval for recruiter accounts
+- Stricter input validation and role checks
+- Automated tests and CI
+
+### Planned features
+- Working job search and filters for students
+- Edit, open, and close jobs from the recruiter portal
+- Remove saved jobs
+- Password reset and email verification
+- Email notifications for application updates
+
+---
+
+## 🔭 Future Scope
+
+- **Smarter hiring:** resume parsing, AI-powered resume review, job recommendations, and skill-gap suggestions
+- **Placement operations:** eligibility criteria, interview scheduling, and placement drive management
+- **Company presence:** company profiles and verified recruiters
+- **Insights:** analytics dashboards and exportable placement reports
+- **Scale:** support for multiple colleges and a mobile-friendly installable app
 
 ---
 
@@ -159,4 +190,3 @@ Third-party libraries, frameworks, and services used by this project remain subj
 ---
 
 ⭐ If you like this project, consider giving it a star!
-````
